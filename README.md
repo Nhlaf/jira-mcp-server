@@ -9,9 +9,9 @@ process stops.
 
 **Application type:** FastAPI endpoints, an agent loop and Jira MCP tool integration. Swagger UI provides an interactive API demonstration.
 
-**[Architecture and Swagger screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Python syntax checks](https://github.com/Nhlaf/jira-mcp-server/actions)**
+**[Architecture and Swagger screenshot guide](docs/PORTFOLIO_DEMO.md)** · **[Python syntax and unit tests](https://github.com/Nhlaf/jira-mcp-server/actions)**
 
-**Demo evidence:** Sanitized API responses and screenshots are still to be captured. CI currently checks Python syntax, not live Jira or model connectivity.
+**Verification:** CI compiles Python modules and runs offline, mocked Jira-operation unit tests (input validation, JQL requests, issue creation, comments and transitions). This does **not** verify live Jira, MCP/Groq connectivity or the API's chat workflow. Sanitized Swagger/API screenshots are still to be captured.
 
 
 ## Project highlights
@@ -30,6 +30,52 @@ flowchart LR
 
 Use a test Jira project and review proposed changes before executing write operations.
 
+
+## Repository structure
+
+```text
+jira-mcp-server/
+├── agent/            # Groq agent loop and MCP tool bridge
+├── api/              # FastAPI endpoints
+├── server/           # MCP server exposing Jira tools
+├── jira_api/         # Jira Cloud REST operations
+├── tests/            # Offline Jira operation unit tests
+├── postman/          # HTTP request collection
+├── docs/             # Demo and screenshot guide
+├── config.py
+├── requirements.txt
+├── .env.example
+└── README.md
+```
+
+## Tests (no service credentials required)
+
+```bash
+python -m pip install -r requirements.txt
+python -m compileall -q api agent server jira_api config.py
+python -m unittest discover -s tests -v
+```
+
+These tests mock Jira HTTP calls; running them does not create or modify Jira issues.
+
+## GitHub Codespaces setup
+
+If you use Codespaces, run the following from the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+Edit your local `.env` with your own service credentials and keep it out of Git. To start the API in Codespaces:
+
+```bash
+python -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+```
+
+Open the forwarded port 8000 and visit `/docs` for Swagger UI. `/health` confirms only that FastAPI responds; it does not verify Jira connectivity.
 
 ## Configuration
 
