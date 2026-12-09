@@ -43,9 +43,10 @@ def _jira_request(
         with urlopen(request, timeout=30) as response:
             response_body = response.read()
     except HTTPError as error:
-        error_body = error.read().decode("utf-8", errors="replace")
+        # Do not expose raw Jira responses: they may contain issue content or other sensitive data.
         raise RuntimeError(
-            f"Jira API request failed with HTTP {error.code}: {error_body}"
+            f"Jira API request failed with HTTP {error.code}. "
+            "Check the issue, Jira permissions, and API configuration."
         ) from error
     except URLError as error:
         raise RuntimeError(f"Could not connect to Jira: {error.reason}") from error
