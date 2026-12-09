@@ -5,6 +5,23 @@ agent loop. It does not use LangChain or LangGraph. The API keeps conversation
 history in process memory, keyed by `session_id`; history is lost when the API
 process stops.
 
+## Project highlights
+
+- Integrates Jira Cloud with an AI agent through the Model Context Protocol (MCP).
+- Demonstrates custom tool orchestration, REST API development and session-based conversation history.
+- Provides five Jira tools for issue lookup, search, creation, transitions and comments.
+
+```mermaid
+flowchart LR
+ U[User] --> A[FastAPI]
+ A --> L[Groq agent loop]
+ L <--> M[Jira MCP tools]
+ M <--> J[Jira Cloud]
+```
+
+Use a test Jira project and review proposed changes before executing write operations.
+
+
 ## Configuration
 
 Copy `.env.example` to `.env`, then set Jira Cloud and Groq credentials:
