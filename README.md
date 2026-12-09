@@ -5,6 +5,15 @@ agent loop. It does not use LangChain or LangGraph. The API keeps conversation
 history in process memory, keyed by `session_id`; history is lost when the API
 process stops.
 
+## Portfolio overview
+
+**Application type:** FastAPI endpoints, an agent loop and Jira MCP tool integration. Swagger UI provides an interactive API demonstration.
+
+**[Architecture and Swagger screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Python syntax checks](https://github.com/Nhlaf/jira-mcp-server/actions)**
+
+**Demo evidence:** Sanitized API responses and screenshots are still to be captured. CI currently checks Python syntax, not live Jira or model connectivity.
+
+
 ## Project highlights
 
 - Integrates Jira Cloud with an AI agent through the Model Context Protocol (MCP).
